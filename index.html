@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBTI 刀塔人格测试 | 你是哪个 Dota 2 英雄？</title>
+  <meta name="description" content="DBTI（Dota Behavioral Type Indicator）— 28道题，4大维度，找到你的本命 Dota 2 英雄。纯娱乐，不收集任何数据。">
+  <meta property="og:title" content="DBTI 刀塔人格测试">
+  <meta property="og:description" content="28道题，找到你的本命 Dota 2 英雄人格。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ====== LANDING PAGE ====== -->
+  <section id="page-landing" class="page active">
+    <div class="container">
+      <header class="hero-section">
+        <div class="logo-text">DBTI</div>
+        <h1 class="hero-title">你不是在打Dota，<br>你是在暴露人格。</h1>
+        <p class="hero-subtitle">28 道题 · 4 大维度 · 找到你的本命 Dota 2 英雄</p>
+        <button id="btn-start" class="btn btn-primary btn-lg">开始测试</button>
+        <p class="hero-note">3-5 分钟完成 · 纯浏览器运行 · 不收集任何数据</p>
+      </header>
+
+      <section class="about-section">
+        <h2>关于 DBTI</h2>
+        <p>DBTI（Dota Behavioral Type Indicator）是一款 Dota 2 主题人格测试。通过 28 道与游戏场景相关的问题，从<strong>核心/辅助</strong>、<strong>莽/苟</strong>、<strong>团/独</strong>、<strong>速/稳</strong>四个维度分析你的游戏人格，最终匹配最适合你的 Dota 2 英雄。</p>
+        <p>所有答题与计分均在你的浏览器本地运行，不上传、不存储、不收集任何个人信息。放心答题，你的「五核阵容」秘密不会被泄露。</p>
+      </section>
+
+      <section class="dimensions-section">
+        <h2>四大人格维度</h2>
+        <div class="dim-cards">
+          <div class="dim-card">
+            <div class="dim-card-icon">⚔️</div>
+            <h3>C / S</h3>
+            <p class="dim-card-label">核心 vs 辅助</p>
+            <p>你是想自己 carry 全场，还是甘愿做队伍的影子？</p>
+          </div>
+          <div class="dim-card">
+            <div class="dim-card-icon">🔥</div>
+            <h3>A / D</h3>
+            <p class="dim-card-label">莽 vs 苟</p>
+            <p>你是看到人就冲，还是猥琐发育等时机？</p>
+          </div>
+          <div class="dim-card">
+            <div class="dim-card-icon">🤝</div>
+            <h3>T / I</h3>
+            <p class="dim-card-label">团 vs 独</p>
+            <p>你是喜欢五人抱团，还是一个人浪到天边？</p>
+          </div>
+          <div class="dim-card">
+            <div class="dim-card-icon">⚡</div>
+            <h3>E / L</h3>
+            <p class="dim-card-label">速 vs 稳</p>
+            <p>你是 15 分钟要赢，还是能打满 60 分钟？</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section">
+        <h2>常见问题</h2>
+        <details class="faq-item">
+          <summary>DBTI 是什么？</summary>
+          <p>DBTI（Dota Behavioral Type Indicator）是一个 Dota 2 主题的人格测试，通过 28 道题测出你的游戏人格，匹配最适合你的 Dota 2 英雄。</p>
+        </details>
+        <details class="faq-item">
+          <summary>测试准确吗？</summary>
+          <p>本测试仅供娱乐。但如果测出来你是 Techies……那可能真的很准。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我的数据会被收集吗？</summary>
+          <p>不会。所有答题和计分都在你的浏览器本地完成。跟你打天梯的队友一样——没人在乎。</p>
+        </details>
+        <details class="faq-item">
+          <summary>需要多长时间？</summary>
+          <p>28 道题，大约 3-5 分钟。比你排一局天梯快多了。</p>
+        </details>
+      </section>
+
+      <footer class="site-footer">
+        <p>DBTI 刀塔人格测试 · 仅供娱乐<br>Dota 2 及其英雄形象为 Valve Corporation 所有</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ====== QUIZ PAGE ====== -->
+  <section id="page-quiz" class="page">
+    <div class="quiz-top-bar">
+      <button id="btn-back-landing" class="btn btn-text">&larr; 返回</button>
+      <span id="progress-text" class="progress-text">1 / 28</span>
+    </div>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <div class="container quiz-body">
+      <div id="question-card" class="question-card">
+        <p id="question-number" class="question-number"></p>
+        <p id="question-text" class="question-text"></p>
+      </div>
+      <div id="options-group" class="options-group"></div>
+      <div class="quiz-nav">
+        <button id="btn-prev" class="btn btn-ghost" disabled>&larr; 上一题</button>
+        <button id="btn-next" class="btn btn-ghost" disabled>下一题 &rarr;</button>
+        <button id="btn-submit" class="btn btn-primary" style="display:none">查看结果</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== RESULTS PAGE ====== -->
+  <section id="page-results" class="page">
+    <div class="container results-body">
+      <p class="results-tagline" id="results-tagline">你的 Dota 2 人格是……</p>
+
+      <div class="hero-card" id="hero-card">
+        <div class="hero-portrait-wrap">
+          <img id="hero-portrait" class="hero-portrait" src="" alt="">
+        </div>
+        <div class="hero-meta">
+          <span id="result-type-code" class="type-code"></span>
+          <h2 id="result-hero-name" class="result-hero-name"></h2>
+          <p id="result-hero-title" class="result-hero-title"></p>
+          <p id="result-match" class="result-match"></p>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h3>四维度得分</h3>
+        <div id="dim-bars" class="dim-bars"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>人格解读</h3>
+        <blockquote id="result-quote" class="result-quote"></blockquote>
+        <p id="result-description" class="result-description"></p>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-copy-text" class="btn btn-secondary">📋 复制结果</button>
+        <button id="btn-copy-link" class="btn btn-secondary">🔗 复制链接</button>
+        <button id="btn-restart" class="btn btn-primary">重新测试</button>
+      </div>
+
+      <p class="results-disclaimer">本测试仅供娱乐，别拿它当选英雄指南、组队参考、分手理由或人生判决书。<br>Dota 2 及其英雄形象为 Valve Corporation 所有。</p>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="questions.js"></script>
+  <script src="heroes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
